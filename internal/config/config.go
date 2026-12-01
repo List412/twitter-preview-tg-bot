@@ -31,6 +31,7 @@ type Config struct {
 	Db                    Db
 	Admin                 Admin
 	Prometheus            Prometheus
+	FxTwitter             FxTwitter
 	Twttrapi              Twttrapi
 	TwitterApi45          TwitterApi45
 	TikTokScraper2        TikTokScraper2
@@ -47,10 +48,6 @@ type Config struct {
 	BotHandler string `env:"BOT_HANDLER"`
 }
 
-type Vosk struct {
-	Path string `env:"VOSK_PATH"`
-}
-
 type Prometheus struct {
 	Port int `env:"PROM_PORT"`
 }
@@ -63,6 +60,10 @@ type Telegram struct {
 type Tweeter struct {
 	Token string `env:"TWITTER_TOKEN"`
 	Host  string `env:"TWITTER_HOST"`
+}
+
+type FxTwitter struct {
+	Host string `env:"FX_TWITTER_HOST" envDefault:"api.fxtwitter.com"`
 }
 
 type Twttrapi struct {

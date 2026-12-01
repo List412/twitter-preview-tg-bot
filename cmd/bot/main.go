@@ -30,6 +30,7 @@ import (
 	"github.com/list412/twitter-preview-tg-bot/internal/clients/tiktok/tiktok89"
 	"github.com/list412/twitter-preview-tg-bot/internal/clients/tiktok/tiktokscraper7"
 	twitter2 "github.com/list412/twitter-preview-tg-bot/internal/clients/twitter"
+	"github.com/list412/twitter-preview-tg-bot/internal/clients/twitter/fxtwitter"
 	"github.com/list412/twitter-preview-tg-bot/internal/clients/twitter/twitterapi45"
 	"github.com/list412/twitter-preview-tg-bot/internal/clients/twitter/twttrapi"
 	"github.com/list412/twitter-preview-tg-bot/internal/commands"
@@ -111,9 +112,16 @@ func main() {
 
 	twttrapiClient := twttrapi.NewClient(rapidApiClient, cfg.Twttrapi.Host)
 	twitterApi45Client := twitterapi45.NewClient(rapidApiClient, cfg.TwitterApi45.Host)
+	fxTwitterClient := fxtwitter.NewClient(cfg.FxTwitter.Host)
 
 	twitterService := twitter2.NewService()
-	twitterService.RegisterApi(twttrapi.NewService(twttrapiClient, twttrapi.Mapper{Downloader: downloader.Downloader{}}), twitterapi45.NewService(twitterApi45Client))
+	// fxtwitter is free and doesn't require a key, so it goes first: rapidapi providers are
+	// heavily rate limited and can be down for a long time
+	twitterService.RegisterApi(
+		fxtwitter.NewService(fxTwitterClient, fxtwitter.Mapper{Downloader: downloader.Downloader{}}),
+		twttrapi.NewService(twttrapiClient, twttrapi.Mapper{Downloader: downloader.Downloader{}}),
+		twitterapi45.NewService(twitterApi45Client),
+	)
 
 	twitterCmdParser := twitter2.CommandParser{}
 	tiktokCmdParser := tiktok2.CommandParser{}
