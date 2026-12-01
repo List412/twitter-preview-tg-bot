@@ -34,6 +34,7 @@ type Config struct {
 	FxTwitter             FxTwitter
 	Twttrapi              Twttrapi
 	TwitterApi45          TwitterApi45
+	TikWM                 TikWM
 	TikTokScraper2        TikTokScraper2
 	TikTok89              TikTok89
 	TikTokScrapper7       TikTokScrapper7
@@ -72,6 +73,10 @@ type Twttrapi struct {
 
 type TwitterApi45 struct {
 	Host string `env:"TWITTERAPI45_HOST"`
+}
+
+type TikWM struct {
+	Host string `env:"TIKWM_HOST" envDefault:"www.tikwm.com"`
 }
 
 type TikTokScraper2 struct {

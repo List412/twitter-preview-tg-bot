@@ -29,6 +29,7 @@ import (
 	tiktok2 "github.com/list412/twitter-preview-tg-bot/internal/clients/tiktok"
 	"github.com/list412/twitter-preview-tg-bot/internal/clients/tiktok/tiktok89"
 	"github.com/list412/twitter-preview-tg-bot/internal/clients/tiktok/tiktokscraper7"
+	"github.com/list412/twitter-preview-tg-bot/internal/clients/tiktok/tikwm"
 	twitter2 "github.com/list412/twitter-preview-tg-bot/internal/clients/twitter"
 	"github.com/list412/twitter-preview-tg-bot/internal/clients/twitter/fxtwitter"
 	"github.com/list412/twitter-preview-tg-bot/internal/clients/twitter/twitterapi45"
@@ -138,8 +139,11 @@ func main() {
 	tiktok7Client := tiktokscraper7.NewClient(rapidApiClient, cfg.TikTokScrapper7.Host)
 	tiktok7Service := tiktokscraper7.NewService(tiktok7Client)
 
+	// tikwm is free and keyless, rapidapi providers are kept as fallbacks
+	tikwmClient := tikwm.NewClient(cfg.TikWM.Host)
+
 	ttService := tiktok2.NewService()
-	ttService.RegisterApi(tiktokService, tiktok7Service)
+	ttService.RegisterApi(tikwm.NewService(tikwmClient, tikwm.Mapper{}), tiktokService, tiktok7Service)
 
 	instagramSocialApiClient := socialapi1instagram.NewClient(rapidApiClient, cfg.Socialapi1Instagram.Host)
 	instagramSocialApiService := socialapi1instagram.NewService(instagramSocialApiClient)
